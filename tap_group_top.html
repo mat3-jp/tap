@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TAP GROUP｜静岡県掛川市｜教育・福祉・キャリアアップ</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange:     #E67E22;
+    --orange-lt:  #F5A623;
+    --orange-bg:  #FEF3E2;
+    --green:      #8FC58B;
+    --green-dk:   #5A8F5A;
+    --green-bg:   #EEF6ED;
+    --blue:       #5BA8D6;
+    --blue-lt:    #EAF4FB;
+    --yellow:     #F4C95D;
+    --warm-bg:    #FFF8F0;
+    --warm-mid:   #F7EFE3;
+    --text-main:  #2C2C2A;
+    --text-sub:   #6B6460;
+    --text-mute:  #A09890;
+    --border:     #E8DDD4;
+    --white:      #FFFFFF;
+    --radius-sm:  6px;
+    --radius-md:  10px;
+    --radius-lg:  16px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: var(--warm-bg);
+    color: var(--text-main);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  /* ── HEADER ── */
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+    height: 64px;
+  }
+
+  .logo {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    color: var(--text-main);
+  }
+  .logo span { color: var(--orange); }
+
+  .nav {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+  }
+  .nav a {
+    font-size: 13px;
+    color: var(--text-sub);
+    padding: 4px 0;
+    border-bottom: 2px solid transparent;
+    transition: color .2s, border-color .2s;
+  }
+  .nav a:hover { color: var(--orange); border-color: var(--orange); }
+
+  .header-cta {
+    background: var(--orange);
+    color: var(--white);
+    padding: 8px 20px;
+    border-radius: 99px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: background .2s;
+    white-space: nowrap;
+  }
+  .header-cta:hover { background: var(--orange-lt); }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--warm-mid);
+    padding: 64px 40px 56px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -80px;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    background: var(--orange-bg);
+    opacity: .5;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -60px;
+    width: 260px; height: 260px;
+    border-radius: 50%;
+    background: var(--green-bg);
+    opacity: .6;
+  }
+
+  .hero-inner { position: relative; z-index: 1; }
+
+  .hero-badge {
+    display: inline-block;
+    background: var(--orange-bg);
+    color: var(--orange);
+    border: 1px solid var(--orange-lt);
+    border-radius: 99px;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 16px;
+    letter-spacing: .05em;
+    margin-bottom: 20px;
+  }
+
+  .hero h1 {
+    font-family: 'Noto Serif JP', serif;
+    font-size: clamp(24px, 4vw, 36px);
+    font-weight: 700;
+    line-height: 1.5;
+    color: var(--text-main);
+    margin-bottom: 16px;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--orange);
+    border-bottom: 3px solid var(--yellow);
+  }
+
+  .hero-lead {
+    font-size: 14px;
+    color: var(--text-sub);
+    margin-bottom: 36px;
+  }
+
+  /* Stats bar */
+  .stats-bar {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 48px;
+  }
+  .stat-chip {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 14px 24px;
+    text-align: center;
+    min-width: 110px;
+  }
+  .stat-chip strong {
+    display: block;
+    font-family: 'Noto Serif JP', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--orange);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat-chip span {
+    font-size: 11px;
+    color: var(--text-sub);
+  }
+
+  /* Gate grid */
+  .gate-title {
+    font-size: 14px;
+    color: var(--text-sub);
+    margin-bottom: 16px;
+    font-weight: 700;
+  }
+  .gate-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+    max-width: 920px;
+    margin: 0 auto;
+  }
+  .gate-card {
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 20px 20px 18px;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color .2s, box-shadow .2s, transform .15s;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .gate-card:hover {
+    border-color: var(--orange);
+    box-shadow: 0 4px 18px rgba(230,126,34,.12);
+    transform: translateY(-2px);
+  }
+  .gate-icon {
+    width: 40px; height: 40px;
+    border-radius: var(--radius-sm);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    margin-bottom: 4px;
+  }
+  .gi-orange { background: var(--orange-bg); }
+  .gi-green  { background: var(--green-bg); }
+  .gi-blue   { background: var(--blue-lt); }
+  .gi-yellow { background: #FEF9E2; }
+
+  .gate-label {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-main);
+  }
+  .gate-sub {
+    font-size: 12px;
+    color: var(--text-sub);
+  }
+  .gate-arrow {
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--orange);
+    font-weight: 700;
+  }
+
+  /* ── SECTION WRAPPER ── */
+  .section {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 64px 40px;
+  }
+
+  .sec-header {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+  .sec-en {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    color: var(--orange);
+    text-transform: uppercase;
+  }
+  .sec-ja {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-main);
+  }
+  .sec-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+    margin-left: 8px;
+  }
+
+  /* ── SERVICES ── */
+  .services { background: var(--white); }
+
+  .service-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+  }
+
+  .service-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: var(--white);
+    transition: box-shadow .2s, transform .15s;
+  }
+  .service-card:hover {
+    box-shadow: 0 6px 24px rgba(0,0,0,.08);
+    transform: translateY(-3px);
+  }
+
+  .sc-top {
+    padding: 24px 24px 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .sc-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 99px;
+  }
+  .badge-orange { background: var(--orange-bg); color: var(--orange); }
+  .badge-green  { background: var(--green-bg);  color: var(--green-dk); }
+  .badge-blue   { background: var(--blue-lt);   color: #2E6FA8; }
+
+  .sc-body { padding: 0 24px 20px; }
+  .sc-name {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 4px;
+  }
+  .sc-desc {
+    font-size: 13px;
+    color: var(--text-sub);
+    line-height: 1.65;
+    margin-bottom: 14px;
+  }
+  .sc-kpi {
+    background: var(--warm-mid);
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+  .sc-kpi strong {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--orange);
+    font-family: 'Noto Serif JP', serif;
+  }
+  .sc-kpi span { font-size: 12px; color: var(--text-sub); }
+
+  .sc-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--orange);
+    border: 1.5px solid var(--orange);
+    border-radius: 99px;
+    padding: 8px 18px;
+    transition: background .2s, color .2s;
+  }
+  .sc-cta:hover { background: var(--orange); color: var(--white); }
+
+  /* ── VOICES ── */
+  .voices { background: var(--warm-mid); }
+
+  .voice-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+  }
+  .voice-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    position: relative;
+  }
+  .voice-card::before {
+    content: '\201C';
+    font-family: 'Noto Serif JP', serif;
+    font-size: 56px;
+    color: var(--yellow);
+    position: absolute;
+    top: 8px; left: 16px;
+    line-height: 1;
+  }
+  .voice-text {
+    font-size: 14px;
+    color: var(--text-main);
+    line-height: 1.75;
+    margin-bottom: 14px;
+    padding-top: 28px;
+  }
+  .voice-from {
+    font-size: 12px;
+    color: var(--text-mute);
+    border-top: 1px solid var(--border);
+    padding-top: 10px;
+  }
+
+  /* ── NEWS ── */
+  .news { background: var(--white); }
+
+  .news-list { display: flex; flex-direction: column; gap: 0; }
+  .news-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+    text-decoration: none;
+    transition: background .15s;
+  }
+  .news-item:first-child { border-top: 1px solid var(--border); }
+  .news-item:hover .news-title { color: var(--orange); }
+
+  .news-date { font-size: 12px; color: var(--text-mute); min-width: 80px; }
+  .news-tag {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 99px;
+    min-width: 52px;
+    text-align: center;
+  }
+  .tag-edu { background: var(--orange-bg); color: var(--orange); }
+  .tag-wel { background: var(--green-bg);  color: var(--green-dk); }
+  .tag-car { background: var(--blue-lt);   color: #2E6FA8; }
+
+  .news-title {
+    font-size: 14px;
+    color: var(--text-main);
+    transition: color .2s;
+    flex: 1;
+  }
+  .news-arrow { font-size: 16px; color: var(--text-mute); }
+
+  .more-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 24px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--orange);
+  }
+
+  /* ── BOTTOM CTA ── */
+  .bottom-cta {
+    background: var(--orange);
+    padding: 64px 40px;
+    text-align: center;
+  }
+  .bottom-cta h2 {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 10px;
+  }
+  .bottom-cta p {
+    font-size: 14px;
+    color: rgba(255,255,255,.85);
+    margin-bottom: 32px;
+  }
+  .cta-row {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .btn-white {
+    background: var(--white);
+    color: var(--orange);
+    padding: 14px 28px;
+    border-radius: 99px;
+    font-size: 14px;
+    font-weight: 700;
+    transition: opacity .2s;
+  }
+  .btn-white:hover { opacity: .9; }
+
+  .btn-outline-white {
+    background: transparent;
+    color: var(--white);
+    border: 2px solid rgba(255,255,255,.7);
+    padding: 14px 28px;
+    border-radius: 99px;
+    font-size: 14px;
+    font-weight: 700;
+    transition: background .2s;
+  }
+  .btn-outline-white:hover { background: rgba(255,255,255,.1); }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: var(--text-main);
+    color: rgba(255,255,255,.65);
+    padding: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .footer-logo {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--white);
+  }
+  .footer-logo span { color: var(--yellow); }
+  .footer-info { font-size: 12px; line-height: 1.8; }
+  .footer-tel { font-size: 16px; color: var(--white); font-weight: 700; }
+  .footer-copy { width: 100%; font-size: 11px; text-align: center; margin-top: 16px; border-top: 1px solid rgba(255,255,255,.12); padding-top: 16px; }
+
+  /* ── MOBILE ── */
+  @media (max-width: 700px) {
+    .header { padding: 0 20px; }
+    .nav { display: none; }
+    .hero { padding: 48px 20px 48px; }
+    .section { padding: 48px 20px; }
+    .stats-bar { gap: 8px; }
+    .stat-chip { min-width: 90px; padding: 12px 16px; }
+    .stat-chip strong { font-size: 22px; }
+    .bottom-cta { padding: 48px 20px; }
+    .footer { padding: 32px 20px; flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="logo">TAP<span>GROUP</span></div>
+  <nav>
+    <ul class="nav">
+      <li><a href="#">教育事業</a></li>
+      <li><a href="#">キャリアアップ</a></li>
+      <li><a href="#">福祉事業</a></li>
+      <li><a href="#">採用情報</a></li>
+      <li><a href="#">企業情報</a></li>
+    </ul>
+  </nav>
+  <a href="#contact" class="header-cta">お問い合わせ</a>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">創立40年 ｜ 静岡県掛川市を拠点に展開</div>
+    <h1>子どもから大人まで、<br>「<em>できた</em>」に寄り添う地域のパートナー</h1>
+    <p class="hero-lead">教育・福祉・キャリアアップの3領域で、32拠点・248名のスタッフが支えます</p>
+
+    <!-- Stats -->
+    <div class="stats-bar">
+      <div class="stat-chip"><strong>40</strong><span>年の実績</span></div>
+      <div class="stat-chip"><strong>32</strong><span>拠点</span></div>
+      <div class="stat-chip"><strong>25</strong><span>放デイ教室</span></div>
+      <div class="stat-chip"><strong>600<sup style="font-size:16px">名+</sup></strong><span>研修修了生</span></div>
+      <div class="stat-chip"><strong>248</strong><span>名のスタッフ</span></div>
+    </div>
+
+    <!-- Gate -->
+    <p class="gate-title">まず、何をお探しですか？</p>
+    <div class="gate-grid">
+      <div class="gate-card">
+        <div class="gate-icon gi-orange">📚</div>
+        <div class="gate-label">学習塾・予備校を探している</div>
+        <div class="gate-sub">小学生〜高校生の保護者の方</div>
+        <div class="gate-arrow">体験授業を申し込む →</div>
+      </div>
+      <div class="gate-card">
+        <div class="gate-icon gi-green">🌻</div>
+        <div class="gate-label">放課後等デイサービスを探している</div>
+        <div class="gate-sub">お子さまの療育支援をお探しの方</div>
+        <div class="gate-arrow">見学予約をする →</div>
+      </div>
+      <div class="gate-card">
+        <div class="gate-icon gi-blue">🎓</div>
+        <div class="gate-label">介護資格を取得したい</div>
+        <div class="gate-sub">初任者・実務者研修を受講したい方</div>
+        <div class="gate-arrow">日程・受講料を確認する →</div>
+      </div>
+      <div class="gate-card">
+        <div class="gate-icon gi-yellow">💼</div>
+        <div class="gate-label">採用情報・求人を見たい</div>
+        <div class="gate-sub">TAPグループで一緒に働きたい方</div>
+        <div class="gate-arrow">採用情報を見る →</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services">
+  <div class="section">
+    <div class="sec-header">
+      <span class="sec-en">Services</span>
+      <span class="sec-ja">事業紹介</span>
+      <div class="sec-line"></div>
+    </div>
+
+    <div class="service-grid">
+      <!-- 放デイ -->
+      <div class="service-card">
+        <div class="sc-top">
+          <span class="sc-badge badge-green">福祉事業</span>
+        </div>
+        <div class="sc-body">
+          <div class="sc-name">放課後等デイサービス ひまわり</div>
+          <div class="sc-desc">お子さま一人ひとりに寄り添った療育支援。送迎あり、静岡県下に展開。空き状況・見学はお気軽にどうぞ。</div>
+          <div class="sc-kpi"><strong>25</strong><span>教室 ／ 静岡県内展開</span></div>
+          <a href="#" class="sc-cta">無料見学を予約する →</a>
+        </div>
+      </div>
+
+      <!-- 塾 -->
+      <div class="service-card">
+        <div class="sc-top">
+          <span class="sc-badge badge-orange">教育事業</span>
+        </div>
+        <div class="sc-body">
+          <div class="sc-name">進学予備校TAP・鴻学館</div>
+          <div class="sc-desc">小学生〜高校生の学習指導から医学部・難関校対策まで。「個性が才能を育てる」をモットーに少人数で丁寧に。</div>
+          <div class="sc-kpi"><strong>40</strong><span>年の指導実績</span></div>
+          <a href="#" class="sc-cta">体験授業を申し込む →</a>
+        </div>
+      </div>
+
+      <!-- 介護研修 -->
+      <div class="service-card">
+        <div class="sc-top">
+          <span class="sc-badge badge-blue">キャリアアップ</span>
+        </div>
+        <div class="sc-body">
+          <div class="sc-name">介護初任者研修・実務者研修</div>
+          <div class="sc-desc">定員12名の少人数制。就職支援つき。職業訓練（受講料無料）も対応。介護職への第一歩をサポートします。</div>
+          <div class="sc-kpi"><strong>600<sup style="font-size:14px">名+</sup></strong><span>修了生</span></div>
+          <a href="#" class="sc-cta">日程・受講料を確認する →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VOICES -->
+<section class="voices">
+  <div class="section">
+    <div class="sec-header">
+      <span class="sec-en">Voices</span>
+      <span class="sec-ja">利用者の声</span>
+      <div class="sec-line"></div>
+    </div>
+    <div class="voice-grid">
+      <div class="voice-card">
+        <div class="voice-text">放デイひまわりのスタッフさんは、子どもの特性をよく理解してくれて、毎日楽しそうに通っています。見学のときから丁寧で安心して預けられています。</div>
+        <div class="voice-from">放課後等デイサービス利用保護者（掛川市・お子さま8歳）</div>
+      </div>
+      <div class="voice-card">
+        <div class="voice-text">少人数で質問しやすい雰囲気でした。初任者研修を修了して介護施設に就職できました。職業訓練だったので受講料も無料で助かりました。</div>
+        <div class="voice-from">初任者研修修了生（20代・女性・現在介護施設勤務）</div>
+      </div>
+      <div class="voice-card">
+        <div class="voice-text">進学予備校TAPに通い始めて半年で、苦手だった数学が得意になりました。先生がいつも話を聞いてくれるので勉強が楽しくなりました。</div>
+        <div class="voice-from">進学予備校TAP受講生（中学2年・保護者コメント）</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWS -->
+<section class="news">
+  <div class="section">
+    <div class="sec-header">
+      <span class="sec-en">News</span>
+      <span class="sec-ja">お知らせ</span>
+      <div class="sec-line"></div>
+    </div>
+    <div class="news-list">
+      <a href="#" class="news-item">
+        <span class="news-date">2026.04.21</span>
+        <span class="news-tag tag-edu">教育</span>
+        <span class="news-title">夏期講習【教科書練習】4月体験コース 受付中</span>
+        <span class="news-arrow">›</span>
+      </a>
+      <a href="#" class="news-item">
+        <span class="news-date">2026.04.18</span>
+        <span class="news-tag tag-wel">福祉</span>
+        <span class="news-title">放課後等デイサービス 袋井駅北口校がOPENしました！</span>
+        <span class="news-arrow">›</span>
+      </a>
+      <a href="#" class="news-item">
+        <span class="news-date">2026.04.13</span>
+        <span class="news-tag tag-edu">教育</span>
+        <span class="news-title">【受付中】岳洋中 期末テスト対策 見学テストのご案内</span>
+        <span class="news-arrow">›</span>
+      </a>
+      <a href="#" class="news-item">
+        <span class="news-date">2026.04.01</span>
+        <span class="news-tag tag-car">研修</span>
+        <span class="news-title">【開校決定】初任者研修 4月コース 受講者募集中</span>
+        <span class="news-arrow">›</span>
+      </a>
+    </div>
+    <a href="#" class="more-link">お知らせ一覧を見る →</a>
+  </div>
+</section>
+
+<!-- BOTTOM CTA -->
+<section class="bottom-cta" id="contact">
+  <h2>まずはお気軽にご相談ください</h2>
+  <p>見学・体験・資料請求はすべて無料。お電話でも、フォームでも対応しています。</p>
+  <div class="cta-row">
+    <a href="#" class="btn-white">無料見学・体験を申し込む</a>
+    <a href="#" class="btn-outline-white">資料請求する</a>
+    <a href="tel:0537-23-2111" class="btn-outline-white">📞 0537-23-2111</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-logo">TAP<span>GROUP</span></div>
+  <div class="footer-info">
+    タップ株式会社 ／ 株式会社ゼフィール<br>
+    〒436-0079 静岡県掛川市掛川10
+  </div>
+  <div class="footer-tel">📞 0537-23-2111</div>
+  <div class="footer-copy">© TAP GROUP. All Rights Reserved.</div>
+</footer>
+
+</body>
+</html>
